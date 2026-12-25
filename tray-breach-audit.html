@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Office Fax Tray Breach & Hardware Risk Scorer | Paperless</title>
+<meta name="description" content="Audit physical paper-tray data leaks, leased copier hard-drive retention, and analog fax line costs for medical, legal, and CPA offices.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<link rel="canonical" href="https://mronedev.github.io/paperless-ops-suite/tray-breach-audit.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Office Fax Tray Breach & Hardware Risk Scorer | Paperless">
+<meta property="og:description" content="Audit physical paper-tray data leaks, leased copier hard-drive retention, and analog fax line costs for medical, legal, and CPA offices.">
+<meta property="og:url" content="https://mronedev.github.io/paperless-ops-suite/tray-breach-audit.html">
+<link rel="stylesheet" href="/paperless-ops-suite/assets/ops.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Office Fax Tray & Copier Drive Breach Exposure Scorer", "url": "https://mronedev.github.io/paperless-ops-suite/tray-breach-audit.html", "applicationCategory": "SecurityApplication", "operatingSystem": "All"}</script>
+</head>
+<body>
+<header class="mast"><div class="mast-in"><a class="logo" href="/paperless-ops-suite/"><span class="sq"></span>Paperless Ops Suite</a><nav class="nav"><a href="/paperless-ops-suite/index.html">Cover Sheet Builder</a><a href="/paperless-ops-suite/cpa-tax-calculator.html">CPA Tax Capacity</a><a href="/paperless-ops-suite/notary-escrow-planner.html">Notary & Escrow</a><a href="/paperless-ops-suite/tray-breach-audit.html" style="color:#B45309;text-decoration:underline">Tray Risk Assessor</a><a href="https://thefaxinsider.com/compare/" target="_blank" rel="noopener">Compare Services ↗</a></nav></div></header>
+<main class="container">
+<section class="intro">
+<span class="tag">PHYSICAL DATA EXPOSURE • COPIER SATA DRIVES &amp; POTS LINES</span>
+<h1>Office Paper-Tray Breach Risk &amp; Hardware Cost Audit</h1>
+<p class="sub">Unattended hallway fax trays and unwiped multifunction copier drives remain a leading source of inadvertent PHI and client PII exposure. Full forensic breakdowns: <a href="https://thefaxinsider.com/data-breach-fax-tray/" target="_blank" rel="noopener">Paper Fax Tray Data Breach Risks</a> and <a href="https://thefaxinsider.com/real-cost-of-fax-machines/" target="_blank" rel="noopener">The Real Annual Cost of Office Fax Machines</a>.</p>
+</section>
+
+<section class="cols-2">
+<div class="box">
+<h2>Check Active Office Vulnerabilities</h2>
+<label class="chk"><input type="checkbox" class="rchk" onchange="scoreRisk()" checked> <span>Incoming faxes print after 5:30 PM or on weekends while third-party cleaning or maintenance staff access the floor.</span></label>
+<label class="chk"><input type="checkbox" class="rchk" onchange="scoreRisk()" checked> <span>Multifunction copier/fax machine sits in a shared hallway or reception area visible to visitors.</span></label>
+<label class="chk"><input type="checkbox" class="rchk" onchange="scoreRisk()"> <span>Leased copier stores scanned/received fax images on an internal drive without automated cryptographic wiping.</span></label>
+<label class="chk"><input type="checkbox" class="rchk" onchange="scoreRisk()"> <span>Paying $50+/month for a dedicated copper landline that still gives callers busy tones during multi-page jobs.</span></label>
+<label class="chk"><input type="checkbox" class="rchk" onchange="scoreRisk()"> <span>Staff forward scanned patient or legal records over standard unencrypted email instead of an Enterprise BAA vault.</span></label>
+</div>
+
+<div class="box">
+<h2>Exposure Verdict &amp; Remediation Guides</h2>
+<div class="out-card">
+<div style="font-size:12.5px;font-weight:700;color:#115E59">ACTIVE RISK FACTORS FLAGGED</div>
+<div class="big-stat" id="riskNum">2 / 5 High-Risk Vectors</div>
+<p style="font-size:14px;margin-top:6px" id="riskMsg">Porting your office fax number into an AES-256 encrypted inbox eliminates open paper trays and copper line bills in under 15 minutes of setup.</p>
+</div>
+<div style="margin-top:16px;font-size:14px;color:#57534E;display:flex;flex-direction:column;gap:8px">
+<a href="https://thefaxinsider.com/port-fax-number/" target="_blank" rel="noopener">→ Step-by-Step: Port Your Existing Office Fax Number</a>
+<a href="https://thefaxinsider.com/cheapest-hipaa-compliant-fax/" target="_blank" rel="noopener">→ HIPAA Enterprise BAA Cost &amp; Tier Comparison</a>
+<a href="https://thefaxinsider.com/hipaa-compliance-cloud-fax/" target="_blank" rel="noopener">→ Cloud Fax Encryption &amp; 45 CFR 164.312 Architecture</a>
+<a href="https://thefaxinsider.com/guides/hipaa-compliant-fax/" target="_blank" rel="noopener">→ Clinical HIPAA Setup Checklist</a>
+<a href="https://thefaxinsider.com/faxination-alternative/" target="_blank" rel="noopener">→ Modern Cloud Replacement for On-Prem Fax Servers</a>
+<a href="https://thefaxinsider.com/compare/" target="_blank" rel="noopener">→ Compare Top Cloud Fax Services Side by Side</a>
+</div>
+</div>
+</section>
+
+<script>
+function scoreRisk(){
+  const all=document.querySelectorAll('.rchk');
+  let n=0; all.forEach(c=>{if(c.checked)n++;});
+  document.getElementById('riskNum').textContent=n+' / '+all.length+' High-Risk Vectors';
+  document.getElementById('riskMsg').textContent=n===0
+    ? 'Zero physical tray or copper-line risk vectors checked.'
+    : n+' physical or compliance exposure vector(s) active. Route incoming faxes directly to AES-256 encrypted PDF inboxes with full user audit trails.';
+}
+scoreRisk();
+</script>
+</main>
+<footer>
+<p>Paperless Document Operations Suite (MIT Open-Source) • Hosted on <a href="https://mronedev.github.io/">MroneDEV GitHub Pages</a> • Editorial Research &amp; Provider Reviews: <a href="https://thefaxinsider.com/" target="_blank" rel="noopener">TheFaxInsider.com</a> &amp; <a href="https://thefaxinsider.com/compare/" target="_blank" rel="noopener">2027 Cloud Fax Comparison</a>.</p>
+</footer>
+</body>
+</html>

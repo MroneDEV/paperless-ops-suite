@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mobile Notary & Real Estate Faxback Savings Calculator</title>
+<meta name="description" content="Calculate annual time and per-page retail fax savings for mobile signing agents, title companies, and hybrid real estate teams.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<link rel="canonical" href="https://mronedev.github.io/paperless-ops-suite/notary-escrow-planner.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mobile Notary & Real Estate Faxback Savings Calculator">
+<meta property="og:description" content="Calculate annual time and per-page retail fax savings for mobile signing agents, title companies, and hybrid real estate teams.">
+<meta property="og:url" content="https://mronedev.github.io/paperless-ops-suite/notary-escrow-planner.html">
+<link rel="stylesheet" href="/paperless-ops-suite/assets/ops.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Mobile Notary & Real Estate Closing Faxback Savings Estimator", "url": "https://mronedev.github.io/paperless-ops-suite/notary-escrow-planner.html", "applicationCategory": "BusinessApplication", "operatingSystem": "All"}</script>
+</head>
+<body>
+<header class="mast"><div class="mast-in"><a class="logo" href="/paperless-ops-suite/"><span class="sq"></span>Paperless Ops Suite</a><nav class="nav"><a href="/paperless-ops-suite/index.html">Cover Sheet Builder</a><a href="/paperless-ops-suite/cpa-tax-calculator.html">CPA Tax Capacity</a><a href="/paperless-ops-suite/notary-escrow-planner.html" style="color:#B45309;text-decoration:underline">Notary & Escrow</a><a href="/paperless-ops-suite/tray-breach-audit.html">Tray Risk Assessor</a><a href="https://thefaxinsider.com/compare/" target="_blank" rel="noopener">Compare Services ↗</a></nav></div></header>
+<main class="container">
+<section class="intro">
+<span class="tag">MOBILE NOTARIES • TITLE &amp; REAL ESTATE ESCROW</span>
+<h1>Mobile Notary &amp; Closing Faxback Cost Estimator</h1>
+<p class="sub">Compare the annual cost of driving back to an office machine or paying $2.25/page at retail copy counters against scanning signed loan packets directly from your phone at the signing table. Detailed field playbooks: <a href="https://thefaxinsider.com/mobile-notary-fax/" target="_blank" rel="noopener">Mobile Notary Cloud Faxback Guide</a> and <a href="https://thefaxinsider.com/real-estate-closing-fax/" target="_blank" rel="noopener">Real Estate Closing Fax Workflow</a>.</p>
+</section>
+
+<section class="cols-2">
+<div class="box">
+<h2>1. Monthly Signing &amp; Scanback Volume</h2>
+<div class="fg"><label for="sMo">Completed Signings / Escrow Packets Requiring Faxbacks Per Month</label><input type="number" id="sMo" value="12" min="1" max="200" oninput="calcNotary()"></div>
+<div class="fg"><label for="pPkt">Average Faxback Pages Per Packet</label><input type="number" id="pPkt" value="18" min="1" max="200" oninput="calcNotary()"></div>
+<div class="fg"><label for="rFee">Retail Copy-Shop Per-Page Fax Rate ($ USD) or Commute Cost Equivalent</label><input type="number" id="rFee" value="2.00" step="0.25" min="0.25" max="10" oninput="calcNotary()"></div>
+</div>
+
+<div class="box">
+<h2>2. Annual Field Cost Comparison</h2>
+<div class="out-card">
+<div style="font-size:12.5px;font-weight:700;color:#115E59">ANNUAL NET SAVINGS</div>
+<div class="big-stat" id="notSav">$5,016 / year</div>
+<p style="font-size:14px;margin-top:6px" id="notSub">Retail / commute spend vs. a dedicated mobile cloud fax number with instant timestamped title delivery receipts.</p>
+</div>
+<div style="margin-top:16px;font-size:14px;color:#57534E">
+<p>Explore distributed workflow guides: <a href="https://thefaxinsider.com/remote-work-fax-solution/" target="_blank" rel="noopener">Hybrid &amp; Remote Work Fax Infrastructure</a> • <a href="https://thefaxinsider.com/international-fax-translators/" target="_blank" rel="noopener">Cross-Border &amp; Certified Translator Faxing</a> • <a href="https://thefaxinsider.com/guides/how-to-send-a-fax/" target="_blank" rel="noopener">How to Send a Fax From Any Device</a>.</p>
+</div>
+</div>
+</section>
+
+<script>
+function calcNotary(){
+  const s=parseFloat(document.getElementById('sMo').value)||1;
+  const p=parseFloat(document.getElementById('pPkt').value)||1;
+  const f=parseFloat(document.getElementById('rFee').value)||1;
+  const totPages=s*p;
+  const retailYr=Math.round(totPages*f*12);
+  const cloudMo=totPages<=200?6.99:(totPages<=500?13.99:27.99);
+  const cloudYr=Math.round(cloudMo*12);
+  const sav=Math.max(0,retailYr-cloudYr);
+  document.getElementById('notSav').textContent='$'+sav.toLocaleString()+' / year saved';
+  document.getElementById('notSub').textContent='Monthly volume: '+totPages+' pages/mo. Retail/commute cost: $'+retailYr.toLocaleString()+'/yr vs. Cloud plan: $'+cloudYr.toLocaleString()+'/yr ($'+cloudMo+'/mo billed annually).';
+}
+calcNotary();
+</script>
+</main>
+<footer>
+<p>Paperless Document Operations Suite (MIT Open-Source) • Hosted on <a href="https://mronedev.github.io/">MroneDEV GitHub Pages</a> • Editorial Research &amp; Provider Reviews: <a href="https://thefaxinsider.com/" target="_blank" rel="noopener">TheFaxInsider.com</a> &amp; <a href="https://thefaxinsider.com/compare/" target="_blank" rel="noopener">2027 Cloud Fax Comparison</a>.</p>
+</footer>
+</body>
+</html>

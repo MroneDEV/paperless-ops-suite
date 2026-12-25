@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CPA Tax-Season Fax Capacity Calculator | Paperless Ops</title>
+<meta name="description" content="Calculate billable hours and revenue recovered during tax season by replacing manual office fax machines with multi-channel cloud faxing.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<link rel="canonical" href="https://mronedev.github.io/paperless-ops-suite/cpa-tax-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CPA Tax-Season Fax Capacity Calculator | Paperless Ops">
+<meta property="og:description" content="Calculate billable hours and revenue recovered during tax season by replacing manual office fax machines with multi-channel cloud faxing.">
+<meta property="og:url" content="https://mronedev.github.io/paperless-ops-suite/cpa-tax-calculator.html">
+<link rel="stylesheet" href="/paperless-ops-suite/assets/ops.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "CPA Tax-Season Fax Bottleneck & Billable Capacity Calculator", "url": "https://mronedev.github.io/paperless-ops-suite/cpa-tax-calculator.html", "applicationCategory": "BusinessApplication", "operatingSystem": "All"}</script>
+</head>
+<body>
+<header class="mast"><div class="mast-in"><a class="logo" href="/paperless-ops-suite/"><span class="sq"></span>Paperless Ops Suite</a><nav class="nav"><a href="/paperless-ops-suite/index.html">Cover Sheet Builder</a><a href="/paperless-ops-suite/cpa-tax-calculator.html" style="color:#B45309;text-decoration:underline">CPA Tax Capacity</a><a href="/paperless-ops-suite/notary-escrow-planner.html">Notary & Escrow</a><a href="/paperless-ops-suite/tray-breach-audit.html">Tray Risk Assessor</a><a href="https://thefaxinsider.com/compare/" target="_blank" rel="noopener">Compare Services ↗</a></nav></div></header>
+<main class="container">
+<section class="intro">
+<span class="tag">ACCOUNTING &amp; TAX OPERATIONS • IRS CAF &amp; PPS WORKFLOWS</span>
+<h1>CPA Tax-Season Billable Capacity &amp; Busy-Signal Calculator</h1>
+<p class="sub">Measure how many billable staff hours your accounting practice loses between January and April standing over paper feeders and redialing busy IRS CAF fax lines. Read the full case study on <a href="https://thefaxinsider.com/tax-season-cpa-fax/" target="_blank" rel="noopener">TheFaxInsider's CPA Tax-Season Cloud Fax Workflow</a> and <a href="https://thefaxinsider.com/accounting-industry-fax/" target="_blank" rel="noopener">Accounting Industry Fax Modernization Guide</a>.</p>
+</section>
+
+<section class="cols-2">
+<div class="box">
+<h2>1. Tax-Season Volume Inputs</h2>
+<div class="fg"><label for="fDay">Average Daily Faxes During Tax Season (Forms 2848, 8821, SS-4, Transcripts)</label><input type="number" id="fDay" value="14" min="1" max="300" oninput="calcCpa()"></div>
+<div class="fg"><label for="mPer">Average Staff Minutes Per Manual Paper Fax (Print, Walk, Feed, Redials)</label><input type="number" id="mPer" value="10" min="2" max="45" oninput="calcCpa()"></div>
+<div class="fg"><label for="wTax">Peak Filing Weeks Modeled</label><input type="number" id="wTax" value="14" min="1" max="52" oninput="calcCpa()"></div>
+<div class="fg"><label for="hRate">Blended Firm Billable Hourly Rate ($ USD)</label><input type="number" id="hRate" value="185" min="30" max="1000" oninput="calcCpa()"></div>
+</div>
+
+<div class="box">
+<h2>2. Reclaimed Tax-Season Capacity</h2>
+<div class="out-card">
+<div style="font-size:12.5px;font-weight:700;color:#115E59">RECOVERED BILLABLE CAPACITY</div>
+<div class="big-stat" id="cpaVal">$26,936 / season</div>
+<p style="font-size:14px;margin-top:6px" id="cpaHrs">145.6 staff hours reclaimed by moving from manual paper feeding to 45-second Outlook/Gmail cloud queuing with automatic busy-line retries.</p>
+</div>
+<div style="margin-top:16px;font-size:14px;color:#57534E">
+<p>Related financial &amp; business guides: <a href="https://thefaxinsider.com/finance-fax-solutions/" target="_blank" rel="noopener">Financial Services Encrypted Faxing</a> • <a href="https://thefaxinsider.com/cheap-business-fax-number/" target="_blank" rel="noopener">Affordable Business Fax Numbers</a> • <a href="https://thefaxinsider.com/compare/" target="_blank" rel="noopener">Compare Multi-User CPA Plans</a>.</p>
+</div>
+</div>
+</section>
+
+<script>
+function calcCpa(){
+  const d=parseFloat(document.getElementById('fDay').value)||1;
+  const m=parseFloat(document.getElementById('mPer').value)||2;
+  const w=parseFloat(document.getElementById('wTax').value)||1;
+  const r=parseFloat(document.getElementById('hRate').value)||50;
+  const savedMinPerFax=Math.max(0.5,m-0.8);
+  const hrs=((d*5*w*savedMinPerFax)/60);
+  const val=Math.round(hrs*r);
+  document.getElementById('cpaVal').textContent='$'+val.toLocaleString()+' / season';
+  document.getElementById('cpaHrs').textContent=hrs.toFixed(1)+' staff hours reclaimed across '+w+' peak weeks by eliminating paper rollers and manual IRS busy-signal redials.';
+}
+calcCpa();
+</script>
+</main>
+<footer>
+<p>Paperless Document Operations Suite (MIT Open-Source) • Hosted on <a href="https://mronedev.github.io/">MroneDEV GitHub Pages</a> • Editorial Research &amp; Provider Reviews: <a href="https://thefaxinsider.com/" target="_blank" rel="noopener">TheFaxInsider.com</a> &amp; <a href="https://thefaxinsider.com/compare/" target="_blank" rel="noopener">2027 Cloud Fax Comparison</a>.</p>
+</footer>
+</body>
+</html>

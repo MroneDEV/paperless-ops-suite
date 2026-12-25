@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HIPAA & Legal Fax Cover Sheet PDF Generator | Paperless Ops</title>
+<meta name="description" content="Build and print a clean, zero-ad PDF fax cover sheet with HIPAA 45 CFR 164, ABA Rule 1.6 legal privilege, or escrow confidentiality notices.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<link rel="canonical" href="https://mronedev.github.io/paperless-ops-suite/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="HIPAA & Legal Fax Cover Sheet PDF Generator | Paperless Ops">
+<meta property="og:description" content="Build and print a clean, zero-ad PDF fax cover sheet with HIPAA 45 CFR 164, ABA Rule 1.6 legal privilege, or escrow confidentiality notices.">
+<meta property="og:url" content="https://mronedev.github.io/paperless-ops-suite/">
+<link rel="stylesheet" href="/paperless-ops-suite/assets/ops.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Printable HIPAA, Legal & Escrow Fax Cover Sheet PDF Generator", "url": "https://mronedev.github.io/paperless-ops-suite/", "applicationCategory": "BusinessApplication", "operatingSystem": "All"}</script>
+</head>
+<body>
+<header class="mast"><div class="mast-in"><a class="logo" href="/paperless-ops-suite/"><span class="sq"></span>Paperless Ops Suite</a><nav class="nav"><a href="/paperless-ops-suite/index.html" style="color:#B45309;text-decoration:underline">Cover Sheet Builder</a><a href="/paperless-ops-suite/cpa-tax-calculator.html">CPA Tax Capacity</a><a href="/paperless-ops-suite/notary-escrow-planner.html">Notary & Escrow</a><a href="/paperless-ops-suite/tray-breach-audit.html">Tray Risk Assessor</a><a href="https://thefaxinsider.com/compare/" target="_blank" rel="noopener">Compare Services ↗</a></nav></div></header>
+<main class="container">
+<section class="intro no-print">
+<span class="tag">ZERO-AD PRINTABLE PDF GENERATOR • HIPAA &amp; ABA PRIVILEGE</span>
+<h1>Clean Fax Cover Sheet &amp; Confidentiality Disclaimer Builder</h1>
+<p class="sub">Generate a crisp, ad-free PDF fax cover sheet with federal HIPAA 45 CFR 164, ABA Model Rule 1.6 legal privilege, or real estate closing disclaimers in seconds. Read full regulatory wording guidelines on <a href="https://thefaxinsider.com/hipaa-fax-disclaimer/" target="_blank" rel="noopener">TheFaxInsider's HIPAA Fax Disclaimer Reference</a> and <a href="https://thefaxinsider.com/compare/" target="_blank" rel="noopener">2027 Online Fax Service Comparison</a>.</p>
+</section>
+
+<section class="cols-2">
+<div class="box no-print">
+<h2>1. Fill Cover Sheet Details</h2>
+<div class="fg"><label for="cTo">Recipient Name / Department</label><input id="cTo" value="Records &amp; Authorizations Desk" oninput="renderCov()"></div>
+<div class="fg"><label for="cToFax">Recipient Fax Number</label><input id="cToFax" value="+1 (855) 887-7734" oninput="renderCov()"></div>
+<div class="fg"><label for="cFrom">Sender Name / Firm or Clinic</label><input id="cFrom" value="henson &amp; Associates LLP" oninput="renderCov()"></div>
+<div class="fg"><label for="cFromFax">Your Return Fax Number (24/7 Line)</label><input id="cFromFax" value="+1 (415) 555-0148" oninput="renderCov()"></div>
+<div class="fg"><label for="cPages">Total Pages (Including Cover)</label><input type="number" id="cPages" value="12" min="1" max="500" oninput="renderCov()"></div>
+<div class="fg"><label for="cSubj">Subject / Case or Reference ID</label><input id="cSubj" value="Signed Authorization Packet - Ref #4082" oninput="renderCov()"></div>
+<div class="fg">
+<label for="cMode">Regulatory Confidentiality Notice</label>
+<select id="cMode" onchange="renderCov()">
+<option value="hipaa">Healthcare HIPAA PHI Notice (45 CFR 164.502)</option>
+<option value="legal">Law Firm ABA Rule 1.6 Attorney-Client Privilege</option>
+<option value="escrow">Notary, Title &amp; Financial Closing Confidentiality</option>
+<option value="tax">CPA &amp; IRS Taxpayer PII Notice (IRS Pub 4557)</option>
+</select>
+</div>
+<button class="btn-p" onclick="window.print()">Print or Save as Clean PDF</button>
+<p style="font-size:13px;color:#57534E;margin-top:10px">Need a permanent 24/7 return fax number first? See <a href="https://thefaxinsider.com/guides/how-to-get-a-fax-number/" target="_blank" rel="noopener">How to Get an Online Fax Number</a> or <a href="https://thefaxinsider.com/how-to-receive-a-fax-online/" target="_blank" rel="noopener">How to Receive a Fax Online 24/7</a>.</p>
+</div>
+
+<div class="box">
+<h2 class="no-print" style="margin-top:0">2. Live Printable Preview</h2>
+<div class="cover-preview" id="covBox">
+<div style="display:flex;justify-content:space-between;align-items:baseline">
+<strong style="font-size:22px;letter-spacing:0.04em">FACSIMILE TRANSMITTAL</strong>
+<span id="pDate" style="font-size:12.5px;font-weight:700"></span>
+</div>
+<div class="cover-grid">
+<div><strong>TO:</strong> <span id="pTo"></span></div>
+<div><strong>TO FAX:</strong> <span id="pToFax"></span></div>
+<div><strong>FROM:</strong> <span id="pFrom"></span></div>
+<div><strong>RETURN FAX:</strong> <span id="pFromFax"></span></div>
+<div><strong>PAGES (INCL. COVER):</strong> <span id="pPages"></span></div>
+<div><strong>RE / MATTER:</strong> <span id="pSubj"></span></div>
+</div>
+<div style="margin-top:14px">
+<strong style="font-size:12px;text-transform:uppercase;letter-spacing:0.05em">Confidentiality &amp; Compliance Notice</strong>
+<p id="pNotice" style="font-size:12.5px;margin-top:6px;text-align:justify"></p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="no-print" style="margin-top:34px">
+<h2>Editorial Guides &amp; Industry Workflows (TheFaxInsider)</h2>
+<div class="cols-3">
+<div class="guide-tile"><div><h3><a href="https://thefaxinsider.com/" target="_blank" rel="noopener">2027 Online Fax Editorial Hub</a></h3><p>Independent testing of dedicated virtual fax lines, mobile document scanners, and AI fax workflows.</p></div><a href="https://thefaxinsider.com/" target="_blank" rel="noopener">Explore Hub →</a></div>
+<div class="guide-tile"><div><h3><a href="https://thefaxinsider.com/compare/" target="_blank" rel="noopener">Fax.Plus vs eFax &amp; Alternatives</a></h3><p>Full breakdown of annual vs monthly rates ($6.99/mo Basic, $13.99/mo Premium porting, Enterprise HIPAA BAA).</p></div><a href="https://thefaxinsider.com/compare/" target="_blank" rel="noopener">Compare Plans →</a></div>
+<div class="guide-tile"><div><h3><a href="https://thefaxinsider.com/fax-plus-pricing/" target="_blank" rel="noopener">Plan Pricing &amp; Tier Breakdown</a></h3><p>Exact page limits, toll-free and US number porting tiers, 5-seat Business plans, and Enterprise BAA rules.</p></div><a href="https://thefaxinsider.com/fax-plus-pricing/" target="_blank" rel="noopener">Pricing Details →</a></div>
+<div class="guide-tile"><div><h3><a href="https://thefaxinsider.com/efax-vs-fax-plus/" target="_blank" rel="noopener">eFax vs Fax.Plus Direct Audit</a></h3><p>Why businesses switch from $18.99/mo legacy accounts to Swiss-encrypted cloud lines with 1-click cancellation.</p></div><a href="https://thefaxinsider.com/efax-vs-fax-plus/" target="_blank" rel="noopener">Read Comparison →</a></div>
+<div class="guide-tile"><div><h3><a href="https://thefaxinsider.com/guides/fax-from-chatgpt-claude/" target="_blank" rel="noopener">Fax Inside ChatGPT &amp; Claude</a></h3><p>How paid cloud fax users summarize incoming 20-page PDFs and stage outbound faxes from an AI prompt.</p></div><a href="https://thefaxinsider.com/guides/fax-from-chatgpt-claude/" target="_blank" rel="noopener">AI Fax Guide →</a></div>
+<div class="guide-tile"><div><h3><a href="https://thefaxinsider.com/guides/fax-from-gmail/" target="_blank" rel="noopener">Send &amp; Receive Faxes in Gmail</a></h3><p>Turn Google Workspace into an encrypted 24/7 PDF fax inbox without analog phone jacks or paper trays.</p></div><a href="https://thefaxinsider.com/guides/fax-from-gmail/" target="_blank" rel="noopener">Gmail Workflow →</a></div>
+<div class="guide-tile"><div><h3><a href="https://thefaxinsider.com/law-firm-fax-ethical-liability/" target="_blank" rel="noopener">Law Firm ABA Rule 1.6 Liability</a></h3><p>Eliminating shared hallway tray leaks and unwiped copier hard drives in legal litigation and discovery.</p></div><a href="https://thefaxinsider.com/law-firm-fax-ethical-liability/" target="_blank" rel="noopener">Legal Ethics Guide →</a></div>
+<div class="guide-tile"><div><h3><a href="https://thefaxinsider.com/guides/fax-plus-review/" target="_blank" rel="noopener">In-Depth Platform Review</a></h3><p>Hands-on evaluation of ISO/IEC 27001 security, mobile camera contrast scanning, and carrier delivery speed.</p></div><a href="https://thefaxinsider.com/guides/fax-plus-review/" target="_blank" rel="noopener">Full Review →</a></div>
+<div class="guide-tile"><div><h3><a href="https://thefaxinsider.com/fax-is-not-dead/" target="_blank" rel="noopener">Why Regulated Sectors Still Fax</a></h3><p>Why hospitals, courts, banks, and tax agencies rely on PSTN facsimile handshakes over unencrypted SMTP email.</p></div><a href="https://thefaxinsider.com/fax-is-not-dead/" target="_blank" rel="noopener">Industry Analysis →</a></div>
+</div>
+</section>
+
+<script>
+const NOTICES={
+  hipaa:'CONFIDENTIAL HEALTH INFORMATION: The documents accompanying this facsimile transmission contain Protected Health Information (PHI) privileged under federal HIPAA regulations (45 CFR Parts 160 and 164). This information is intended solely for the use of the designated recipient named above. If you have received this transmission in error, you are hereby notified that any disclosure, copying, distribution, or action taken in reliance on these contents is strictly prohibited. Please notify the sender immediately and destroy all physical or electronic copies.',
+  legal:'ATTORNEY-CLIENT PRIVILEGED & CONFIDENTIAL: This facsimile transmission and any accompanying pages contain confidential legal communications protected by attorney-client privilege and work-product doctrine (ABA Model Rule 1.6). Intended exclusively for the addressee listed above. If received in error, do not read, copy, or disseminate; notify the sender immediately and destroy this transmission.',
+  escrow:'CONFIDENTIAL ESCROW & FINANCIAL CLOSING RECORD: This facsimile contains non-public personal financial, loan, or notarized real estate closing documentation intended solely for the named title, lender, or escrow recipient. Unauthorized review, forwarding, or retention is prohibited. Please notify the sender immediately upon misdirected receipt.',
+  tax:'CONFIDENTIAL TAXPAYER RECORD (IRS PUB 4557): This facsimile contains sensitive taxpayer identification and financial records protected under federal and state privacy statutes. Intended solely for the named tax agency or practitioner. If received in error, destroy immediately and notify the sender.'
+};
+function renderCov(){
+  document.getElementById('cFrom').value=document.getElementById('cFrom').value.replace(/^henson/,'Henson');
+  document.getElementById('pDate').textContent='DATE: '+new Date().toISOString().slice(0,10);
+  document.getElementById('pTo').textContent=document.getElementById('cTo').value;
+  document.getElementById('pToFax').textContent=document.getElementById('cToFax').value;
+  document.getElementById('pFrom').textContent=document.getElementById('cFrom').value;
+  document.getElementById('pFromFax').textContent=document.getElementById('cFromFax').value;
+  document.getElementById('pPages').textContent=document.getElementById('cPages').value;
+  document.getElementById('pSubj').textContent=document.getElementById('cSubj').value;
+  document.getElementById('pNotice').textContent=NOTICES[document.getElementById('cMode').value];
+}
+renderCov();
+</script>
+</main>
+<footer>
+<p>Paperless Document Operations Suite (MIT Open-Source) • Hosted on <a href="https://mronedev.github.io/">MroneDEV GitHub Pages</a> • Editorial Research &amp; Provider Reviews: <a href="https://thefaxinsider.com/" target="_blank" rel="noopener">TheFaxInsider.com</a> &amp; <a href="https://thefaxinsider.com/compare/" target="_blank" rel="noopener">2027 Cloud Fax Comparison</a>.</p>
+</footer>
+</body>
+</html>

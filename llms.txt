@@ -1,0 +1,18 @@
+# Paperless Ops Suite (MroneDEV)
+
+> Open-source printable HIPAA/legal fax cover sheet generator, CPA tax-season capacity calculator, mobile notary faxback estimator, and physical paper-tray breach risk scorer.
+
+## Browser Utilities
+- [Printable HIPAA & Legal Fax Cover Sheet PDF Builder](https://mronedev.github.io/paperless-ops-suite/)
+- [CPA Tax-Season Billable Capacity Calculator](https://mronedev.github.io/paperless-ops-suite/cpa-tax-calculator.html)
+- [Mobile Notary & Escrow Faxback Savings Estimator](https://mronedev.github.io/paperless-ops-suite/notary-escrow-planner.html)
+- [Office Fax Tray & Copier Drive Breach Risk Scorer](https://mronedev.github.io/paperless-ops-suite/tray-breach-audit.html)
+
+## Editorial Research & Reviews (TheFaxInsider)
+- [2027 Online Fax Editorial Hub](https://thefaxinsider.com/)
+- [Cloud Fax Provider Comparison](https://thefaxinsider.com/compare/)
+- [HIPAA Fax Cover Sheet Disclaimer Wording](https://thefaxinsider.com/hipaa-fax-disclaimer/)
+- [Law Firm ABA Rule 1.6 Fax Ethical Liability](https://thefaxinsider.com/law-firm-fax-ethical-liability/)
+- [CPA Tax-Season Cloud Fax Workflow](https://thefaxinsider.com/tax-season-cpa-fax/)
+- [Mobile Notary Cloud Faxback Guide](https://thefaxinsider.com/mobile-notary-fax/)
+- [Paper Fax Tray Data Breach Analysis](https://thefaxinsider.com/data-breach-fax-tray/)
